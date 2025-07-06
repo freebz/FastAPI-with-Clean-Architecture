@@ -1,0 +1,9 @@
+# 코드 1.1 main.py
+
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@app.get("/")
+def hello():
+    return {"Hello": "FastAPI"}
