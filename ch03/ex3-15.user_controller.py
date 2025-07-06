@@ -1,0 +1,20 @@
+# 코드 3.15 user/interface/controllers/user_controller.py
+
+from fastapi import APIRouter
+from pydantic import BaseModel
+
+from user.application.user_service import UserService
+
+router = APIRouter(prefix="/users")
+--생략--
+
+@router.post("", status_code=201)
+def create_user(user: CreateUserBody):
+    user_service = UserService()
+    created_user = user_service.create_user(
+        name=user.name,
+        email=user.email,
+        password=user.password
+    )
+    
+    return created_user
